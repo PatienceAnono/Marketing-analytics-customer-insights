@@ -2,11 +2,11 @@
 Using Google Analytics E-commerce Data
 
 ## 📌 Project Overview
-This project presents an end-to-end marketing analytics case study using the Google Analytics public e-commerce dataset. The analysis evaluates marketing performance, customer behavior, product performance, and conversion funnel efficiency to uncover actionable, revenue-driven insights.
+This project presents an end-to-end marketing analytics case study using the Google Analytics public e-commerce dataset. The analysis evaluates marketing performance, customer behavior, product performance and conversion funnel efficiency to uncover actionable, revenue-driven insights.
 
-The project is designed as a real-world analytics engagement, combining SQL, Python, and business storytelling to support data-informed decision-making.
+The project is designed as a real-world analytics engagement, combining SQL, Python and business storytelling to support data-informed decision-making.
 
----
+
 
 ## 🎯 Business Objectives
 - Evaluate the effectiveness of marketing channels and traffic sources  
@@ -15,7 +15,7 @@ The project is designed as a real-world analytics engagement, combining SQL, Pyt
 - Assess conversion funnel performance and drop-off points  
 - Translate analysis into strategic business recommendations  
 
----
+
 
 ## 📁 Data Source
 - Dataset: Google Analytics Sample Dataset  
@@ -25,7 +25,7 @@ The project is designed as a real-world analytics engagement, combining SQL, Pyt
 
 The dataset represents real e-commerce session-level data, including traffic sources, customer interactions, product activity and transaction behavior.
 
----
+
 
 ## 🛠️ Tools & Technologies
 - SQL (Google BigQuery) – Data extraction and aggregation  
@@ -36,7 +36,7 @@ The dataset represents real e-commerce session-level data, including traffic sou
 - Google Docs – Executive reporting  
 - GitHub – Project documentation and version control  
 
----
+
 
 ## 📁 Project Structure
 marketing-analytics-project/
@@ -55,7 +55,7 @@ marketing-analytics-project/
 │
 └── README.md
 
----
+
 
 ## 🔍 Analysis Workflow
 
@@ -66,7 +66,7 @@ Custom SQL queries were written to aggregate session-level data into analysis-re
 - Product-level units sold and revenue  
 - Funnel metrics from sessions to purchases  
 
----
+
 
 ### 2️⃣ Data Validation & Cleaning
 - No missing values detected due to prior SQL aggregation  
@@ -74,7 +74,7 @@ Custom SQL queries were written to aggregate session-level data into analysis-re
 - Zero values retained to reflect real e-commerce behavior  
 - Outliers preserved to maintain high-value customer and product insights  
 
----
+
 
 ### 3️⃣ Exploratory Data Analysis (EDA)
 Key analytical areas included:
@@ -86,7 +86,7 @@ Key analytical areas included:
 
 Visualizations were created to support insight discovery and interpretation.
 
----
+
 
 ## 📈 Key Insights
 
@@ -110,7 +110,7 @@ Visualizations were created to support insight discovery and interpretation.
 - Moderate conversion from product view to purchase  
 - Incremental improvements across the funnel could yield meaningful revenue growth  
 
----
+
 
 ## 🧠 Strategic Recommendations
 - Reallocate marketing spend toward high-efficiency channels  
@@ -118,14 +118,14 @@ Visualizations were created to support insight discovery and interpretation.
 - Promote top-performing products and explore bundling opportunities  
 - Improve product discovery and checkout experience to reduce funnel drop-offs  
 
----
+
 
 ## 📄 Executive Deliverable
 An executive-ready PDF report was created to communicate insights clearly to non-technical stakeholders, focusing on business impact and strategic decision-making.
 
 See: `/report/Executive_Report.pdf`
 
----
+
 
 ## 🚀 Why This Project Matters
 This project demonstrates:
@@ -134,7 +134,7 @@ This project demonstrates:
 - Strong separation of technical analysis and executive storytelling  
 - Consultant-style communication of insights and recommendations  
 
----
+
 
 ## 👤 Author
 Patience Anono  
