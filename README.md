@@ -1,144 +1,134 @@
-# 📊 Customer & Marketing Insights Analysis  
-Using Google Analytics E-commerce Data
+# 📞 Campaign Targeting Model: Who Should the Bank Call?
 
-## 📌 Project Overview
-This project presents an end-to-end marketing analytics case study using the Google Analytics public e-commerce dataset. The analysis evaluates marketing performance, customer behavior, product performance and conversion funnel efficiency to uncover actionable, revenue-driven insights.
+![Python](https://img.shields.io/badge/Python-272D78?style=flat-square&logo=python&logoColor=white)
+![Scikit-learn](https://img.shields.io/badge/Scikit--learn-272D78?style=flat-square&logo=scikitlearn&logoColor=white)
+![Gradient Boosting](https://img.shields.io/badge/Gradient_Boosting-3386C7?style=flat-square)
+![Marketing Analytics](https://img.shields.io/badge/Marketing_Analytics-2EC4B6?style=flat-square)
 
-The project is designed as a real-world analytics engagement, combining SQL, Python and business storytelling to support data-informed decision-making.
+**41,188 telemarketing calls. Only 1 in 9 ended in a sale. A propensity model that ranks customers before each campaign finds 74% of all subscribers by calling just the top 30%, cutting calls per sale from 8.9 to 3.6.**
 
+---
 
+## 📌 Business Problem
 
-## 🎯 Business Objectives
-- Evaluate the effectiveness of marketing channels and traffic sources  
-- Identify high-value customers and engagement patterns  
-- Analyze product-level revenue concentration  
-- Assess conversion funnel performance and drop-off points  
-- Translate analysis into strategic business recommendations  
+A Portuguese bank sells term deposits through phone campaigns. Most calls end without a sale, so call centre time is the biggest cost. The marketing team wants to know:
 
+1. Which customers are most likely to subscribe, so they can be called first.
+2. How many calls, and how much effort, smarter targeting would save.
+3. What campaign practices (channel, timing, call frequency) help or hurt conversion.
 
+---
 
-## 📁 Data Source
-- Dataset: Google Analytics Sample Dataset  
-- Platform: Google BigQuery (Public Dataset)  
-- Table Used:  
-  - `bigquery-public-data.google_analytics_sample.ga_sessions_2017*`
+## 📁 Data
 
-The dataset represents real e-commerce session-level data, including traffic sources, customer interactions, product activity and transaction behavior.
+| Item | Detail |
+|:--|:--|
+| Source | UCI Machine Learning Repository, Bank Marketing dataset (`bank-additional-full.csv`) |
+| Period | May 2008 to November 2010 |
+| Calls | 41,188 |
+| Subscriptions | 4,640 (11.3%) |
+| Features | Customer profile (age, job, marital status, education, loans), contact details, campaign history and economic indicators |
+| Target | Did the customer subscribe to a term deposit? |
 
+---
 
+## 🧠 Approach
 
-## 🛠️ Tools & Technologies
-- SQL (Google BigQuery) – Data extraction and aggregation  
-- Python (Jupyter Notebook) – Data analysis and EDA  
-  - pandas  
-  - matplotlib  
-- CSV – Data export and portability  
-- Google Docs – Executive reporting  
-- GitHub – Project documentation and version control  
+1. **Conversion analysis:** subscription rate by previous outcome, contact type, month, age, job and number of calls.
+2. **Leakage check:** call duration was removed, because it is only known after the call ends and cannot be used to decide who to call.
+3. **Modelling:** Logistic Regression and Gradient Boosting on a stratified 75/25 train/test split, scored with ROC AUC.
+4. **Validation:** 5-fold stratified cross-validation.
+5. **Business impact:** a gains table that shows what share of subscribers each calling list would reach, and the calls needed per sale.
 
+---
 
+## 📊 Key Findings
 
-## 📁 Project Structure
-marketing-analytics-project/
-│
-├── data/
-│   ├── marketing_performance.csv
-│   ├── customer_behavior.csv
-│   ├── product_performance.csv
-│   └── funnel_metrics.csv
-│
-├── notebook/
-│   └── marketing_analytics_analysis.ipynb
-│
-├── report/
-│   └── Executive_Report.pdf
-│
-└── README.md
+### Who subscribes
 
+| Segment | Conversion rate | Calls |
+|:--|--:|--:|
+| Subscribed in a previous campaign | **65.1%** | 1,373 |
+| Declined in a previous campaign | 14.2% | 4,252 |
+| Never contacted before | 8.8% | 35,563 |
+| Mobile phone | 14.7% | 26,144 |
+| Landline | 5.2% | 15,044 |
+| Students | 31.4% | 875 |
+| Retired | 25.2% | 1,720 |
+| Aged 25 and under | 20.9% | 1,666 |
+| Aged over 60 | 45.5% | 910 |
 
+### Calling the same customer again and again stops working
 
-## 🔍 Analysis Workflow
+| Calls in this campaign | Conversion rate | Calls |
+|:--|--:|--:|
+| 1 | **13.0%** | 17,642 |
+| 2 | 11.5% | 10,570 |
+| 3 | 10.7% | 5,341 |
+| 4 to 5 | 8.7% | 4,250 |
+| 6 or more | 5.5% | 3,385 |
 
-### 1️⃣ Data Extraction (SQL – BigQuery)
-Custom SQL queries were written to aggregate session-level data into analysis-ready datasets, including:
-- Marketing performance by traffic source, medium, and campaign  
-- Customer-level engagement and revenue metrics  
-- Product-level units sold and revenue  
-- Funnel metrics from sessions to purchases  
+### Timing
 
+May was the busiest month and the worst one: 13,769 calls at **6.4%** conversion. March (50.5%), December (48.9%), September (44.9%) and October (43.9%) converted far better on much smaller call volumes.
 
+### Model performance (test set)
 
-### 2️⃣ Data Validation & Cleaning
-- No missing values detected due to prior SQL aggregation  
-- Data types validated for numerical analysis  
-- Zero values retained to reflect real e-commerce behavior  
-- Outliers preserved to maintain high-value customer and product insights  
+| Model | ROC AUC |
+|:--|--:|
+| **Gradient Boosting** | **0.814** |
+| Logistic Regression | 0.805 |
 
+5-fold cross-validated ROC AUC: **0.805**, with very little variation between folds (plus or minus 0.006).
 
+### What targeting buys the bank
 
-### 3️⃣ Exploratory Data Analysis (EDA)
-Key analytical areas included:
-- Revenue distribution across marketing channels  
-- Revenue efficiency (revenue per session)  
-- Customer engagement vs revenue behavior  
-- Product revenue concentration  
-- Conversion funnel drop-offs and efficiency  
+| Customers called (ranked by model score) | Share of all subscribers found | Conversion rate | Calls per sale |
+|:--|--:|--:|--:|
+| Top 10% | 47.3% | 53.4% | **1.9** |
+| Top 20% | 66.5% | 37.4% | 2.7 |
+| **Top 30%** | **74.0%** | 27.8% | **3.6** |
+| Top 50% | 84.2% | 19.0% | 5.3 |
+| Everyone (today) | 100% | 11.3% | 8.9 |
 
-Visualizations were created to support insight discovery and interpretation.
+Calling the top 30% finds three quarters of subscribers with less than a third of the calls. The same call centre could make about two and a half times as many sales per hour.
 
+---
 
+## 💡 Recommendations
 
-## 📈 Key Insights
+1. **Score every customer before each campaign** and call the top 30% first.
+2. **Call previous subscribers first.** At 65% conversion they are the best leads the bank has.
+3. **Use mobile numbers** where available. Cellular contacts convert nearly three times better than landlines.
+4. **Cap calls at three per customer per campaign.** After that, conversion drops sharply and the time is better spent on new leads.
+5. **Spread campaigns across the year** instead of concentrating them in May.
+6. **Build offers for students and retirees,** the two most responsive groups.
 
-### Marketing Performance
-- Revenue is concentrated among a small number of acquisition channels  
-- Some channels generate fewer sessions but significantly higher revenue per session  
-- Channel efficiency is more important than traffic volume alone  
+---
 
-### Customer Behavior
-- A small segment of customers contributes the majority of total revenue  
-- Customer revenue distribution is strongly right-skewed  
-- Higher engagement generally correlates with increased revenue  
+## ⚠️ Limitations
 
-### Product Performance
-- A limited number of products dominate total revenue  
-- Long-tail products contribute minimally on an individual basis  
-- Opportunities exist for product bundling and targeted promotion  
+- The data covers 2008 to 2010, a period of financial crisis, so response rates may differ today.
+- Economic indicators such as the Euribor rate are the same for everyone on a given date, so part of the model's power comes from timing rather than the individual customer.
+- The model ranks customers. The exact cost saving depends on the bank's real cost per call and the value of each deposit.
 
-### Conversion Funnel
-- Significant drop-off occurs between sessions and product views  
-- Moderate conversion from product view to purchase  
-- Incremental improvements across the funnel could yield meaningful revenue growth  
+---
 
+## 📂 Repository Contents
 
+| File | Description |
+|:--|:--|
+| [`campaign_targeting_model.ipynb`](campaign_targeting_model.ipynb) | Conversion analysis, modelling, gains table and recommendations |
+| `bank-additional-full.csv` | Dataset (semicolon separated) |
 
-## 🧠 Strategic Recommendations
-- Reallocate marketing spend toward high-efficiency channels  
-- Prioritize retention and personalization strategies for high-value customers  
-- Promote top-performing products and explore bundling opportunities  
-- Improve product discovery and checkout experience to reduce funnel drop-offs  
+---
 
+## 🛠️ Tools
 
+- **Python (Pandas, NumPy, Matplotlib, Seaborn)**
+- **Scikit-learn** for Logistic Regression, Gradient Boosting and cross-validation
+- **Jupyter Notebook**
 
-## 📄 Executive Deliverable
-An executive-ready PDF report was created to communicate insights clearly to non-technical stakeholders, focusing on business impact and strategic decision-making.
+---
 
-See: `/report/Executive_Report.pdf`
-
-
-
-## 🚀 Why This Project Matters
-This project demonstrates:
-- Real-world SQL analytics using large-scale data  
-- Revenue-focused exploratory data analysis  
-- Strong separation of technical analysis and executive storytelling  
-- Consultant-style communication of insights and recommendations  
-
-
-
-## 👤 Author
-Patience Anono  
-Data Analyst |  Data Consultant  
-Focused on marketing analytics, customer insights and data-driven decision-making
-
-
+<sub>Dataset: Moro, S., Rita, P. and Cortez, P. (2014), Bank Marketing, UCI Machine Learning Repository. Part of Patience Anono's analytics portfolio. See more at [padataanalytics.com](https://www.padataanalytics.com) and [github.com/PatienceAnono](https://github.com/PatienceAnono).</sub>
